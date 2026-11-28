@@ -10,6 +10,7 @@ import android.view.KeyEvent
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import br.com.lleonardo553.controlergameandroid.data.model.ButtonMapping
+import br.com.lleonardo553.controlergameandroid.data.model.GamepadButton
 import br.com.lleonardo553.controlergameandroid.data.model.MappingActionType
 import br.com.lleonardo553.controlergameandroid.engine.ControllerRuntimeBridge
 import br.com.lleonardo553.controlergameandroid.engine.InputProcessor

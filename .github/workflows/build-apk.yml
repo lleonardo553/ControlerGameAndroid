@@ -38,7 +38,7 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew testDebugUnitTest --stacktrace --console=plain 2>&1 | tee test.log || {
-            MSG=$(tail -n 80 test.log | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
+            MSG=$(grep -E "^e: |FAILURE:|Execution failed|> " -A 2 test.log | head -n 45 | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
             echo "::error::$MSG"
             exit 1
           }
@@ -48,9 +48,8 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew lintDebug --stacktrace --console=plain 2>&1 | tee lint.log || {
-            tail -n 40 lint.log | while IFS= read -r line; do
-              echo "::error::$line"
-            done
+            MSG=$(tail -n 45 lint.log | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
+            echo "::error::$MSG"
             exit 1
           }
 

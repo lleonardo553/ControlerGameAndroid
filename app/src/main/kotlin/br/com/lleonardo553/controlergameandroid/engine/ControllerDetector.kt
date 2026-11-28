@@ -57,6 +57,7 @@ class ControllerDetector(
             ?: emptySet()
 
         val detected = InputDevice.getDeviceIds()
+            .toList()
             .mapNotNull { id -> InputDevice.getDevice(id) }
             .filter { isPhysicalGamepad(it) }
             .map { device -> buildControllerInfo(device, usbIds) }

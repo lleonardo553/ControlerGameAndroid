@@ -1,5 +1,6 @@
 package br.com.lleonardo553.controlergameandroid
 
+import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -93,6 +94,7 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val handled = viewModel.onHardwareKeyEvent(
             event = event,

@@ -50,7 +50,7 @@ jobs:
           ./gradlew lintDebug --console=plain 2>&1 | tee lint.log || {
             REPORT="app/build/reports/lint-results-debug.txt"
             if [ -f "$REPORT" ]; then
-              MSG=$(head -n 80 "$REPORT" | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
+              MSG=$(head -n 160 "$REPORT" | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
             else
               MSG=$(tail -n 60 lint.log | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
             fi

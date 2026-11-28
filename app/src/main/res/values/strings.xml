@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ControlerGameAndroid</string>
+    <string name="accessibility_service_label">ControlerGameAndroid — Adaptador de Controle</string>
+    <string name="accessibility_service_description">Permite que o ControlerGameAndroid intercepte botões do seu controle (PS4, Xbox ou gamepad) para aplicar remapeamentos, atalhos do Android e toques na tela sem necessidade de root.</string>
+</resources>

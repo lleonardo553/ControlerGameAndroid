@@ -1,0 +1,74 @@
+name: Compilar APK - ControlerGameAndroid
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Testes e Geração do APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Baixar código-fonte
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Configurar Gradle e Cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Dar permissão de execução ao Gradle Wrapper
+        run: chmod +x ./gradlew
+
+      - name: Rodar testes unitários
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest --stacktrace --console=plain 2>&1 | tee test.log || {
+            MSG=$(grep -E "^e: |FAILURE:|Execution failed|> " -A 2 test.log | head -n 45 | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
+            echo "::error::$MSG"
+            exit 1
+          }
+
+      - name: Verificar Lint Android
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew lintDebug --console=plain 2>&1 | tee lint.log || {
+            REPORT="app/build/reports/lint-results-debug.txt"
+            if [ -f "$REPORT" ]; then
+              MSG=$(head -n 160 "$REPORT" | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
+            else
+              MSG=$(tail -n 60 lint.log | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
+            fi
+            echo "::error::$MSG"
+            exit 1
+          }
+
+      - name: Compilar APK (Debug)
+        run: ./gradlew assembleDebug --stacktrace --console=plain
+
+      - name: Compilar APK (Release sem assinatura privada)
+        run: ./gradlew assembleRelease --stacktrace --console=plain
+
+      - name: Publicar APKs como Artefato Oficial do Repositório
+        uses: actions/upload-artifact@v4
+        with:
+          name: ControlerGameAndroid-APKs
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

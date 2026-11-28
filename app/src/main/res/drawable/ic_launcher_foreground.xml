@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Corpo estilizado de controle -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.4"
+        android:pathData="M34,39 L74,39 C82,39 87,46 89,58 L91,68 C92,75 87,80 81,79 C77,78 73,74 69,67 L65,61 L43,61 L39,67 C35,74 31,78 27,79 C21,80 16,75 17,68 L19,58 C21,46 26,39 34,39 Z" />
+    <!-- Barra LED estilo DS4 -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M43,42 L65,42 L63,45 L45,45 Z" />
+    <!-- D-Pad esquerdo -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M33,48 L37,48 L37,52 L41,52 L41,56 L37,56 L37,60 L33,60 L33,56 L29,56 L29,52 L33,52 Z" />
+    <!-- Botões de ação (PS/Gamepad) -->
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M73,46 A2.4,2.4 0 1,1 72.9,46 Z" />
+    <path
+        android:fillColor="#F87171"
+        android:pathData="M79,52 A2.4,2.4 0 1,1 78.9,52 Z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M73,58 A2.4,2.4 0 1,1 72.9,58 Z" />
+    <path
+        android:fillColor="#F472B6"
+        android:pathData="M67,52 A2.4,2.4 0 1,1 66.9,52 Z" />
+    <!-- Analógicos -->
+    <path
+        android:fillColor="#0F172A"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1.6"
+        android:pathData="M45,57 A4.2,4.2 0 1,1 44.9,57 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1.6"
+        android:pathData="M63,57 A4.2,4.2 0 1,1 62.9,57 Z" />
+</vector>

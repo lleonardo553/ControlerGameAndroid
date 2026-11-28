@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sony DualShock 4 & DualSense (VID 0x054C = 1356) -->
+    <usb-device vendor-id="1356" product-id="1476" /> <!-- DualShock 4 v1 (0x05C4) -->
+    <usb-device vendor-id="1356" product-id="2508" /> <!-- DualShock 4 v2 (0x09CC) -->
+    <usb-device vendor-id="1356" product-id="2976" /> <!-- DualShock 4 USB Dongle (0x0BA0) -->
+    <usb-device vendor-id="1356" product-id="3302" /> <!-- DualSense PS5 (0x0CE6) -->
+    <usb-device vendor-id="1356" product-id="3570" /> <!-- DualSense Edge (0x0DF2) -->
+
+    <!-- Microsoft Xbox (VID 0x045E = 1118) -->
+    <usb-device vendor-id="1118" />
+
+    <!-- Nintendo Switch Pro / Joy-Con (VID 0x057E = 1406) -->
+    <usb-device vendor-id="1406" />
+
+    <!-- 8BitDo (VID 0x2DC8 = 11720) & Logitech (VID 0x046D = 1133) -->
+    <usb-device vendor-id="11720" />
+    <usb-device vendor-id="1133" />
+</resources>

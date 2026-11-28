@@ -1,0 +1,55 @@
+name: Compilar APK - ControlerGameAndroid
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Testes e Geração do APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Baixar código-fonte
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Configurar Gradle e Cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Dar permissão de execução ao Gradle Wrapper
+        run: chmod +x ./gradlew
+
+      - name: Rodar testes unitários
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Verificar Lint Android
+        run: ./gradlew lintDebug --stacktrace
+
+      - name: Compilar APK (Debug)
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Compilar APK (Release sem assinatura privada)
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Publicar APKs como Artefato Oficial do Repositório
+        uses: actions/upload-artifact@v4
+        with:
+          name: ControlerGameAndroid-APKs
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

@@ -38,12 +38,8 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew testDebugUnitTest --stacktrace --console=plain 2>&1 | tee test.log || {
-            grep -E "(FAILURE:|ERROR:|e: |Exception|Cause:|> |What went wrong)" -A 3 test.log | head -n 40 | while IFS= read -r line; do
-              echo "::error::$line"
-            done
-            tail -n 30 test.log | while IFS= read -r line; do
-              echo "::error::$line"
-            done
+            MSG=$(tail -n 80 test.log | tr '\r' ' ' | python3 -c "import sys; s=sys.stdin.read(); print(s.replace('%','%25').replace('\n','%0A'))")
+            echo "::error::$MSG"
             exit 1
           }
 

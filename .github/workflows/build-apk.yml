@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -34,16 +34,35 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Rodar testes unitários
-        run: ./gradlew testDebugUnitTest --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest --stacktrace --console=plain 2>&1 | tee test.log || {
+            grep -E "(FAILURE:|ERROR:|e: |Exception|Cause:|> |What went wrong)" -A 3 test.log | head -n 40 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            tail -n 30 test.log | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          }
 
       - name: Verificar Lint Android
-        run: ./gradlew lintDebug --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew lintDebug --stacktrace --console=plain 2>&1 | tee lint.log || {
+            tail -n 40 lint.log | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          }
 
       - name: Compilar APK (Debug)
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace --console=plain
 
       - name: Compilar APK (Release sem assinatura privada)
-        run: ./gradlew assembleRelease --stacktrace
+        run: ./gradlew assembleRelease --stacktrace --console=plain
 
       - name: Publicar APKs como Artefato Oficial do Repositório
         uses: actions/upload-artifact@v4
